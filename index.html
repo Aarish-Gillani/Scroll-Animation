@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Reveal Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+
+    header,
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 1rem;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <header>
+    <h1>Scroll Reveal Demo</h1>
+    <p>Scroll down to see each section fade and slide into view.</p>
+  </header>
+
+  <main>
+    <section class="reveal" aria-labelledby="section-one-heading">
+      <h2 id="section-one-heading">Section One</h2>
+      <p>
+        This section starts hidden and reveals when it enters the
+        viewport.
+      </p>
+    </section>
+
+    <section class="reveal" aria-labelledby="section-two-heading">
+      <h2 id="section-two-heading">Section Two</h2>
+      <p>
+        An IntersectionObserver watches each section and adds the
+        visible class at the right moment.
+      </p>
+    </section>
+
+    <section class="reveal" aria-labelledby="section-three-heading">
+      <h2 id="section-three-heading">Section Three</h2>
+      <p>
+        If your system prefers reduced motion, the animation is
+        disabled and every section is shown right away.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const sections = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
